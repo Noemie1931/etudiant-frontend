@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier un étudiant' : 'Ajouter un étudiant' }}</h2>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="firstName" placeholder="Prénom" />
+      <mat-error *ngIf="form['firstName'].errors?.['required']">
+        Le prénom est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="lastName" placeholder="Nom" />
+      <mat-error *ngIf="form['lastName'].errors?.['required']">
+        Le nom est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" placeholder="Email" />
+      <mat-error *ngIf="form['email'].errors?.['required']">
+        L'email est obligatoire
+      </mat-error>
+      <mat-error *ngIf="form['email'].errors?.['email']">
+        L'email n'est pas valide
+      </mat-error>
+    </mat-form-field>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit">
+        {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+      </button>
+      <button mat-raised-button type="button" (click)="onCancel()">Annuler</button>
+    </div>
+  </form>
+</div>

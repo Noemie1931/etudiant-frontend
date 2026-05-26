@@ -1,0 +1,40 @@
+<div class="login-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Login</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Login</mat-label>
+          <input matInput formControlName="login" placeholder="Votre login" />
+          <mat-error *ngIf="form['login'].errors?.['required']">
+            Le login est obligatoire
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Votre mot de passe" />
+          <mat-error *ngIf="form['password'].errors?.['required']">
+            Le mot de passe est obligatoire
+          </mat-error>
+        </mat-form-field>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="isLoading" class="loading-message">
+          Connexion en cours...
+        </div>
+
+        <div class="button-row">
+          <button mat-raised-button color="primary" type="submit">Se connecter</button>
+          <button mat-raised-button type="button" (click)="onReset()">Annuler</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
